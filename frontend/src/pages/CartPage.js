@@ -102,9 +102,9 @@ export default function CartPage() {
                     <h3 className="cart-item-name">
                       <Link to={`/product/${productId}`}>{prod.name}</Link>
                     </h3>
-                    <div className="cart-item-price">PKR {prod.price.toLocaleString()}</div>
+                    <div className="cart-item-price">INR {prod.price.toLocaleString()}</div>
                     <div className="cart-item-subtotal">
-                      Subtotal: <strong>PKR {(prod.price * item.quantity).toLocaleString()}</strong>
+                      Subtotal: <strong>INR {(prod.price * item.quantity).toLocaleString()}</strong>
                     </div>
                   </div>
 
@@ -142,23 +142,23 @@ export default function CartPage() {
               <div className="summary-rows">
                 <div className="summary-row">
                   <span>Items ({items.length})</span>
-                  <span>PKR {totalPrice.toLocaleString()}</span>
+                  <span>INR {totalPrice.toLocaleString()}</span>
                 </div>
                 <div className="summary-row">
                   <span>Delivery</span>
                   <span className={deliveryFee === 0 ? "free-delivery" : ""}>
-                    {deliveryFee === 0 ? "FREE" : `PKR ${deliveryFee}`}
+                    {deliveryFee === 0 ? "FREE" : `INR ${deliveryFee}`}
                   </span>
                 </div>
                 {deliveryFee > 0 && (
                   <div className="delivery-hint">
-                    Add PKR {(5000 - totalPrice).toLocaleString()} more for free delivery!
+                    Add INR {(5000 - totalPrice).toLocaleString()} more for free delivery!
                   </div>
                 )}
                 <hr />
                 <div className="summary-row total-row">
                   <span>Grand Total</span>
-                  <span>PKR {grandTotal.toLocaleString()}</span>
+                  <span>INR {grandTotal.toLocaleString()}</span>
                 </div>
               </div>
 

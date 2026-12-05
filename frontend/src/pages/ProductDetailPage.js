@@ -114,11 +114,11 @@ export default function ProductDetailPage() {
 
             {/* Price */}
             <div className="detail-price-block">
-              <span className="detail-price-current">PKR {product.price.toLocaleString()}</span>
+              <span className="detail-price-current">INR {product.price.toLocaleString()}</span>
               {product.originalPrice && (
                 <>
-                  <span className="detail-price-original">PKR {product.originalPrice.toLocaleString()}</span>
-                  <span className="detail-price-save">You save PKR {(product.originalPrice - product.price).toLocaleString()}</span>
+                  <span className="detail-price-original">INR {product.originalPrice.toLocaleString()}</span>
+                  <span className="detail-price-save">You save INR {(product.originalPrice - product.price).toLocaleString()}</span>
                 </>
               )}
             </div>

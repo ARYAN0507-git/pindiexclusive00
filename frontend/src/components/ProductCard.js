@@ -69,9 +69,9 @@ const ProductCard = ({ product }) => {
 
           {/* Price */}
           <div className="product-price-row">
-            <span className="price-current">PKR {product.price.toLocaleString()}</span>
+            <span className="price-current">INR {product.price.toLocaleString()}</span>
             {product.originalPrice && (
-              <span className="price-original">PKR {product.originalPrice.toLocaleString()}</span>
+              <span className="price-original">INR {product.originalPrice.toLocaleString()}</span>
             )}
           </div>
         </div>

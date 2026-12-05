@@ -88,9 +88,13 @@ export default function HomePage() {
       if (categoryFilter) queryParams.category = categoryFilter;
       if (featuredFilter) queryParams.featured = featuredFilter;
       const res = await productAPI.getAll(queryParams);
+      if (!Array.isArray(res.data?.products)) {
+        throw new Error("The product API returned an invalid response.");
+      }
       setProducts(res.data.products);
     } catch (err) {
-      setError("Could not load products. Please check if the server is running.");
+      setError("Could not load products. Check the API URL and server response.");
+      setProducts([]);
     } finally {
       setLoading(false);
     }
@@ -119,6 +123,8 @@ export default function HomePage() {
     }
   };
 
+  const safeProducts = Array.isArray(products) ? products : [];
+  const productCount = safeProducts.length;
   const currentSlide = HERO_SLIDES[heroSlide];
   const pageTitle = searchQuery
     ? `Results for "${searchQuery}"`
@@ -213,7 +219,7 @@ export default function HomePage() {
             <div>
               <h2 className="section-heading">{pageTitle}</h2>
               {!loading && (
-                <p className="section-sub">{products.length} products found</p>
+                <p className="section-sub">{productCount} products found</p>
               )}
             </div>
             {(searchQuery || categoryFilter || featuredFilter) && (
@@ -255,7 +261,7 @@ export default function HomePage() {
           )}
 
           {/* Empty State */}
-          {!loading && !error && products.length === 0 && (
+          {!loading && !error && productCount === 0 && (
             <div className="empty-state">
               <div className="empty-icon">🔍</div>
               <h3>No Products Found</h3>
@@ -280,7 +286,7 @@ export default function HomePage() {
           )}
 
           {/* Product Grid */}
-          {!loading && products.length > 0 && (
+          {!loading && productCount > 0 && (
             <div className="products-grid">
               {products.map((product) => (
                 <ProductCard key={product.id} product={product} />

@@ -13,7 +13,7 @@ export default function CheckoutPage() {
   const { cart, totalPrice, clearCart } = useCart();
   const { user, isLoggedIn } = useAuth();
   const [loading, setLoading] = useState(false);
-  const [paymentMethod] = useState("cod");
+  const [paymentMethod, setPaymentMethod] = useState("razorpay");
 
   // Redirect to login if not authenticated
   useEffect(() => {
@@ -92,7 +92,7 @@ export default function CheckoutPage() {
         deliveryFee,
       };
 
-      const API_BASE = process.env.REACT_APP_API_URL || "";
+      const API_BASE = process.env.REACT_APP_API_URL || "/api";
       const token = localStorage.getItem("token");
       const orderResponse = await fetch(`${API_BASE}/payment/create-order`, {
         method: "POST",
@@ -243,7 +243,7 @@ export default function CheckoutPage() {
                       <p>Qty: {item.quantity}</p>
                     </div>
                     <div className="item-price">
-                      PKR {(item.Product?.price * item.quantity).toLocaleString()}
+                      INR {(item.Product?.price * item.quantity).toLocaleString()}
                     </div>
                   </div>
                 ))}
@@ -252,17 +252,17 @@ export default function CheckoutPage() {
               <div className="summary-totals">
                 <div className="total-row">
                   <span>Subtotal:</span>
-                  <span>PKR {subtotal.toLocaleString()}</span>
+                  <span>INR {subtotal.toLocaleString()}</span>
                 </div>
                 <div className="total-row">
                   <span>Delivery Fee:</span>
                   <span className={deliveryFee === 0 ? "free" : ""}>
-                    {deliveryFee === 0 ? "FREE 🎁" : `PKR ${deliveryFee}`}
+                    {deliveryFee === 0 ? "FREE 🎁" : `INR ${deliveryFee}`}
                   </span>
                 </div>
                 <div className="total-row grand-total">
                   <span>Total:</span>
-                  <span>PKR {total.toLocaleString()}</span>
+                  <span>INR {total.toLocaleString()}</span>
                 </div>
               </div>
             </div>
@@ -307,6 +307,32 @@ export default function CheckoutPage() {
                   placeholder="Enter your city"
                   required
                 />
+              </div>
+
+              <div className="form-group">
+                <label>Payment Method</label>
+                <div className="payment-options">
+                  <label className="payment-option">
+                    <input
+                      type="radio"
+                      name="paymentMethod"
+                      value="razorpay"
+                      checked={paymentMethod === "razorpay"}
+                      onChange={(e) => setPaymentMethod(e.target.value)}
+                    />
+                    <span>💳 Razorpay (Card/UPI)</span>
+                  </label>
+                  <label className="payment-option">
+                    <input
+                      type="radio"
+                      name="paymentMethod"
+                      value="cod"
+                      checked={paymentMethod === "cod"}
+                      onChange={(e) => setPaymentMethod(e.target.value)}
+                    />
+                    <span>🚚 Cash on Delivery</span>
+                  </label>
+                </div>
               </div>
 
               <button

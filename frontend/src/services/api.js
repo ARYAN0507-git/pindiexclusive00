@@ -4,9 +4,9 @@
 
 import axios from "axios";
 
-// Base URL - uses proxy in dev (package.json "proxy": "http://localhost:5000")
+// Base URL - uses proxy in dev and environment variable in production
 const API = axios.create({
-  baseURL: "/api",
+  baseURL: process.env.REACT_APP_API_URL || "/api",
 });
 
 // ─── Attach JWT token to every request ───────────────────────
